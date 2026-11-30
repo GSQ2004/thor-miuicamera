@@ -25,7 +25,7 @@ jobs:
       - name: Simulated KernelSU ABI and rollback
         run: |
           cc -std=gnu11 -O2 -Wall -Wextra -Werror -Wl,--wrap=ioctl,--wrap=syscall,--wrap=getuid scripts/tests/ksu_mount_guard_test.c -o /tmp/thor-guard-test
-          /tmp/thor-guard-test "$(mktemp -d)"
+          sudo /tmp/thor-guard-test "$(mktemp -d)"
       - name: Parse source manifest and XML
         run: |
           python - <<'PY'
