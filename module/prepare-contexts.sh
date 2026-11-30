@@ -5,7 +5,8 @@ prepare_camera_contexts() {
   camera_moddir=$1
   camera_contexts=${2:-/system/etc/selinux/plat_seapp_contexts}
   [ -r "$camera_contexts" ] || return 1
-  case "$(getprop ro.build.version.sdk)" in
+  . "$camera_moddir/support.sh"
+  case "$(thor_actual_api)" in
     36) camera_app_domain=platform_app ;;
     37) camera_app_domain=platform_app_36 ;;
     *) return 1 ;;

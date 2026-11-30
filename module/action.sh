@@ -1,5 +1,11 @@
 #!/system/bin/sh
 MODDIR=${0%/*}
+. "$MODDIR/boot-check.sh"
+thor_boot_check
+for report in /data/adb/thor_miuicamera/install-report.txt /data/adb/thor_miuicamera/runtime-report.txt; do
+  [ ! -f "$report" ] || cat "$report"
+done
+echo '提交 issue 前请检查报告；原始日志不自动上传。'
 mkdir -p "$MODDIR/diagnostics"
 chmod 0700 "$MODDIR/diagnostics"
 {

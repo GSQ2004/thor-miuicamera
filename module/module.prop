@@ -1,7 +1,7 @@
 id=thor_miuicamera_los24
 name=Thor MIUI Camera for Android 16/17 (EXPERIMENTAL)
-version=0.1.7-dev
-versionCode=8
+version=0.1.8-rc2
+versionCode=10
 author=Local thor port; upstream fixes by cupid-development
-description=Experimental thor port with separate crDroid Android 16 and LineageOS Android 17 driver/HAL profiles, video stabilization and zoom-map compatibility. Not all modes or image quality validated.
+description=Compatibility candidate: capability-based KernelSU checks, targeted cache refresh and actionable issue reports. Android 16/17 thor driver profiles only; device validation pending.
 

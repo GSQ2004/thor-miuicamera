@@ -1,0 +1,38 @@
+name: 安装 / 兼容性问题
+description: 安装报错、挂载不可见、图标或相机启动问题
+title: '[兼容性] '
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请提供实际错误原因，不要上传整个 /data/adb、密钥、账号数据或数据库备份。
+        不按 KernelSU 管理器名称限定支持；请填写管理器与内核版本以便排查接口差异。
+  - type: input
+    id: version
+    attributes:
+      label: 模块版本 / ROM 完整版本
+      placeholder: 0.1.8-rc1；ROM 名称、日期、Android 版本
+    validations:
+      required: true
+  - type: input
+    id: root
+    attributes:
+      label: KernelSU 分支、管理器版本与挂载实现
+      description: 请分别提供管理器版本、内核驱动版本、元模块名称和版本（若使用）。
+    validations:
+      required: true
+  - type: textarea
+    id: report
+    attributes:
+      label: 错误代码和精简报告
+      description: 粘贴安装输出，或检查后粘贴 install-report.txt / runtime-report.txt；无需上传原始日志或截图。
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤与预期结果
+      description: 是否首次安装、升级后重启、切换桌面图标模式；相机和桌面的卸载模块/root 开关状态。
+    validations:
+      required: true

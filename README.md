@@ -14,6 +14,8 @@
 
 **开发测试版：仅适用于下表中的驱动与系统库组合。安装器按哈希选择配置，不只检查 Android 版本。**
 
+[下载 Hybrid Mount 预发布版 0.1.8-rc2](https://github.com/GSQ2004/thor-miuicamera/releases/tag/v0.1.8-rc2) · Android 17 / OverlayFS 已实测。首次启动检查若报 `E_SHARED_UID`，解锁后点击模块的“操作”复查。
+
 [下载 0.1.7](https://github.com/GSQ2004/thor-miuicamera/releases/tag/v0.1.7) ·
 [兼容配置与哈希](sources.json) · [构建说明](docs/BUILDING.md) · [验证记录](docs/VALIDATION.md)
 

@@ -20,6 +20,7 @@ from patch_icon import build_icon, patch_resource_names, ICON_FILES
 from patch_vendor_camera import patch as patch_vendor_camera, copy_mis_plugin
 from patch_zoom_map import build_bridge
 from patch_manifest_version import patch_version_code
+from build_compat_helpers import build_helpers
 
 
 def run(*arguments):
@@ -143,6 +144,7 @@ def build(args):
     shutil.copytree(ROOT/'module', module)
     shutil.copy2(ROOT/'README.md', module/'README.md')
     shutil.copytree(ROOT/'assets', module/'assets')
+    build_helpers(ROOT, args.sdk, args.ndk, args.build_tools, work/'compat-helpers', module)
     destination = module / 'system/priv-app/MiuiCamera/MiuiCamera.apk'
     destination.parent.mkdir(parents=True)
     run(sdk_tools/'apksigner.bat', 'sign', '--ks', key, '--ks-key-alias', 'thor-camera',
@@ -189,7 +191,7 @@ def build(args):
         if path.is_file():
             checksum_lines.append(f'{digest(path)}  {path.relative_to(module).as_posix()}')
     (module/'SHA256SUMS').write_text('\n'.join(checksum_lines)+'\n', encoding='utf-8', newline='\n')
-    output = ROOT/'dist'/f'thor-miuicamera-android16-17-0.1.7-EXPERIMENTAL-{stamp}.zip'
+    output = ROOT/'dist'/f'thor-miuicamera-android16-17-0.1.8-EXPERIMENTAL-{stamp}.zip'
     output.parent.mkdir(parents=True, exist_ok=True)
     temporary = output.with_suffix('.zip.tmp')
     with zipfile.ZipFile(temporary, 'w', compression=zipfile.ZIP_DEFLATED, compresslevel=6) as archive:

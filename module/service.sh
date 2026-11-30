@@ -23,4 +23,6 @@ fi
   getenforce
   ls -lZ /system/priv-app/MiuiCamera/MiuiCamera.apk /system/lib64/libgui_shim_miuicamera.so
 } > "$MODDIR/startup.log" 2>&1
+. "$MODDIR/boot-check.sh"
+thor_boot_check >> "$MODDIR/startup.log" 2>&1
 
