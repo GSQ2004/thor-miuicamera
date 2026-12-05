@@ -1,4 +1,4 @@
-# 0.1.8 兼容增强候选版
+# v1.0.0 模块兼容性
 
 目标是所有 KernelSU 系列管理器均可参与能力检测，而不是维护管理器名称、包名或版本白名单。
 **这不等于所有分支已经实测，也不等于所有组合都能零配置。** 相机硬件仍限于 `thor` 与已核对的 Android 16/17 驱动、HAL、系统库组合。
@@ -57,4 +57,4 @@ KernelSU 的安全边界和分支差异意味着，**目前不能承诺所有管
 - [KernelSU-Next 公开 CLI 配置接口](https://github.com/KernelSU-Next/KernelSU-Next/blob/dev/userspace/ksud/src/profile.rs)
 
 本地已完成安装拒绝路径、模拟内核接口/回滚、隔离的 Android SQLite 和 CLI 测试。
-完整 0.1.8 模块安装、重启、图标模式切换、拍摄保存与防抖实测仍待用户确认。发布需另行批准。
+v1.0.0 沿用 0.1.8-rc2 的运行文件。Android 17、KernelSU、Hybrid Mount 6.2.6（OverlayFS）组合已完成升级、重启、拍照、录像、防抖及高倍取景测试。首次开机检查曾报 E_SHARED_UID，解锁后在模块中点击“操作”复查得到 READY。

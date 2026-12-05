@@ -1,7 +1,7 @@
 id=thor_miuicamera_los24
-name=Thor MIUI Camera for Android 16/17 (EXPERIMENTAL)
-version=0.1.8-rc2
-versionCode=10
+name=Thor MIUI Camera for Android 16/17
+version=1.0.0
+versionCode=11
 author=Local thor port; upstream fixes by cupid-development
-description=Compatibility candidate: capability-based KernelSU checks, targeted cache refresh and actionable issue reports. Android 16/17 thor driver profiles only; device validation pending.
+description=MIUI Camera for Xiaomi 12S Ultra (thor), matched Android 16/17 camera drivers. Includes per-app mount checks and targeted cache refresh.
 

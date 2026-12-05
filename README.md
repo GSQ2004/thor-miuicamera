@@ -2,7 +2,7 @@
 
 <img src="assets/camera-icon.svg" alt="Thor Camera 原创相机图标" width="96" />
 
-为小米 12S Ultra（`thor`）适配的 MIUI 相机模块，支持已核对的 Android 16 / 17 驱动组合。
+为小米 12S Ultra（`thor`）适配的 MIUI 相机，支持已核对的 Android 16 / 17 驱动组合。
 保留徕卡风格、录像防抖和高倍率辅助取景小窗，桌面使用本项目原创的相机图标。
 
 > [!NOTE]
@@ -12,55 +12,38 @@
 >
 > 总之，欢迎下载试用。如果遇到问题欢迎提交issue
 
-**开发测试版：仅适用于下表中的驱动与系统库组合。安装器按哈希选择配置，不只检查 Android 版本。**
+## v1.0.0 正式版下载
 
-[下载 Hybrid Mount 预发布版 0.1.8-rc2](https://github.com/GSQ2004/thor-miuicamera/releases/tag/v0.1.8-rc2) · Android 17 / OverlayFS 已实测。首次启动检查若报 `E_SHARED_UID`，解锁后点击模块的“操作”复查。
-
-[下载 0.1.7](https://github.com/GSQ2004/thor-miuicamera/releases/tag/v0.1.7) ·
-[兼容配置与哈希](sources.json) · [构建说明](docs/BUILDING.md) · [验证记录](docs/VALIDATION.md)
-
-> [!IMPORTANT]
-> **从旧版升级的缓存限制：**本机更新后需要手动刷新相机解析缓存和启动器相机图标缓存，安装包尚未自动处理。直接重启可能仍显示旧图标。请勿为刷新图标清空整个桌面数据，详见[实测记录](docs/VALIDATION.md)。
-
-## 两种使用方式，共用 main 主线
-
-相机补丁、模块打包和 ROM 集成导出器统一在 `main` 维护。同一版本的 Release 分别提供两类产物，各自记录测试状态。
-
-| 用途 | 下载与说明 | 当前状态 |
+| 使用场景 | 下载 | 安装方式 |
 | --- | --- | --- |
-| 普通用户安装 Root 模块 | [模块 ZIP 与校验文件](https://github.com/GSQ2004/thor-miuicamera/releases/tag/v0.1.7)，见下方安装步骤 | 0.1.7 已有实机验证，保留已核对驱动范围与缓存限制 |
-| ROM 维护者内置相机 | 同一 Release 中名称含 `ROM-INTEGRATION` 的 ZIP，配套 [集成说明](docs/ROM-INTEGRATION.md) | 实验性：导出/自动化检查通过，目标 ROM 编译及实机测试尚未进行 |
+| 在已有系统上安装相机 | [模块版 ZIP](https://github.com/GSQ2004/thor-miuicamera/releases/download/v1.0.0/thor-miuicamera-MODULE-v1.0.0.zip) | 在 root 管理器中安装并重启。KernelSU 需要先启用挂载元模块。 |
+| 将相机随 ROM 一起编译 | [ROM 内置版 ZIP](https://github.com/GSQ2004/thor-miuicamera/releases/download/v1.0.0/thor-miuicamera-ROM-INTEGRATION-v1.0.0.zip) | 解压到 ROM 源码树，按[集成说明](docs/ROM-INTEGRATION.md)接入产品配置并编译。内置后使用相机无需 root 或元模块。 |
 
-ROM 集成提供 `Android.bp`、`product.mk`、权限和 SELinux 配置，不依赖 Root，不执行模块安装脚本的 ROM/SDK/驱动白名单检查。默认保留目标 ROM 的 HAL；维护者可明确选择已有补丁并验证私有 ABI。
-**ROM 集成 ZIP 用于放入源码，不能在 Root 管理器或 Recovery 中直接刷入。** 硬件目标仍为 `thor / arm64`。解除集成门槛不会自动修复 campostproc `createSession` 故障。
-现有文件名和历史 Release 保持可用；新版本文件名会明确区分模块和 ROM 集成产物。
+两个 ZIP 各有独立的 SHA-256 校验文件。[v1.0.0 全部附件](https://github.com/GSQ2004/thor-miuicamera/releases/tag/v1.0.0)
 
-## 兼容范围
+## 模块版兼容范围
 
-| Android | 已核对 ROM | 状态 |
-| --- | --- | --- |
-| 16 / API 36 | `crDroidAndroid-16.0-20260530-thor-v12.10` | 0.1.7 已安装、重启及实拍验证 |
-| 17 / API 37 | `24.0-20261107-NIGHTLY-thor` | 保留 0.1.4 已验证的配置，0.1.5 本轮未刷回重测 |
+| 环境 | 验证情况 |
+| --- | --- |
+| Android 17 / API 37，KernelSU + Hybrid Mount 6.2.6（OverlayFS） | v1.0.0 沿用已实测的 0.1.8-rc2 运行文件。从旧版升级并重启后，拍照、普通录像、超级防抖、防抖 PRO、保存、回放、声音及 20 倍以上辅助取景小窗均正常。 |
+| Android 16 / API 36，crDroid 12.10（20260530），KernelSU-Next + Magic Mount-RS | 已核对驱动配置，0.1.7 有安装、重启和实拍记录。v1.0.0 本轮未在此组合重测。 |
 
-Android 16 实测环境为 KernelSU-Next + Magic Mount-RS，SELinux 保持 Enforcing。
-拍照保存、普通录像、防抖录像、视频播放及声音、高倍率取景小窗已由实机用户确认正常。
-0.1.7 使用已审核的白底、蓝色相机线框和青绿色镜头自适应图标，已在当前 crDroid Android 16 实机确认。
-此前 0.1.6 的实拍功能已确认正常，但用户不认可桌面的白底叠深色方块效果，因此重新设计。
-新版本相机功能代码和 HAL 保持不变；用户已确认图标、拍照保存、视频播放及声音、防抖和高倍率小窗正常。
-升级限制：本机从旧版本更新时需人工刷新相机包解析缓存和启动器相机图标缓存；安装包未自动处理，直接重启可能继续显示旧图标。
-尚未穷尽全部镜头、拍摄模式、分辨率、帧率和画质。其他 ROM 需要另行核对相机驱动、HAL 和系统库。
+安装器会核对相机驱动、HAL 和系统库的哈希。其他 ROM 可提交完整版本和兼容性报告。[兼容配置与哈希](sources.json) · [兼容性说明](docs/COMPATIBILITY.md) · [历史实测记录](docs/VALIDATION.md)
 
-## 安装
+## 安装模块版
 
-1. 确认设备为 `thor`，系统原有相机正常，并已安装 root 管理器。
-2. 从 Release 下载完整模块 ZIP。**不要把 GitHub 的 Source code ZIP 当作模块安装。**
-3. 在管理器中安装模块。KernelSU 系列需要可用的系统挂载元模块；本项目实测使用 Magic Mount-RS。
-4. 重启，打开相机，按需授予相机、麦克风和照片/视频权限。相机应用本身不需要 root。
-5. 测试照片保存、录像、声音、不同镜头和防抖。
+1. 确认设备为 `thor`、系统原有相机可用。KernelSU 用户请先安装适配当前分支的挂载元模块并重启。
+2. 在 root 管理器中安装上表的模块版 ZIP。旧版用户可以覆盖升级，模块 ID 为 `thor_miuicamera_los24`。
+3. 若报 `E_APP_MOUNT`，请在管理器里关闭相机（`com.android.camera`）和当前默认桌面的“卸载模块”，两者的 Root 授权保持关闭，再重试安装。
+4. 重启并解锁后，点击模块的“操作”查看挂载报告。首次打开相机时，按需授予相机、麦克风和媒体权限。
 
-模块 ID 沿用 `thor_miuicamera_los24`，便于旧版本升级。
-若有其他占用 `com.android.camera` 的安装，安装器会中止，不会自动卸载它。
-升级 ROM、切换 Android 大版本或更换相机驱动前先禁用模块，再在新系统上重新安装，重新匹配配置。
+**已知现象**　Android 17 实测中，开机后的首次检查报过 `E_SHARED_UID`，解锁后点击“操作”复查得到 `READY`。若复查仍报错，请附精简报告、ROM 版本和挂载方式[提交 issue](https://github.com/GSQ2004/thor-miuicamera/issues/new?template=compatibility.yml)。
+
+升级 ROM、切换 Android 大版本或更换相机驱动前，请先禁用相机模块，更新后重新安装以匹配驱动配置。
+
+## ROM 内置版
+
+内置版面向维护 `thor / arm64` 的 ROM 开发者，提供 Android 构建配置、应用及依赖、权限与 SELinux 集成示例。默认沿用目标 ROM 的相机 HAL。导出和包内容经过离线校验；目标 ROM 的策略编译、首次启动和各拍摄模式仍需维护者实机验证。[ROM 源码集成说明](docs/ROM-INTEGRATION.md)
 
 ## 已完成的修复
 

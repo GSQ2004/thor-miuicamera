@@ -1,4 +1,4 @@
-"""Build an EXPERIMENTAL module, only from a complete, identified stock APK."""
+"""Build a local thor camera module, only from a complete, identified stock APK."""
 from pathlib import Path
 import argparse
 import hashlib
@@ -191,7 +191,7 @@ def build(args):
         if path.is_file():
             checksum_lines.append(f'{digest(path)}  {path.relative_to(module).as_posix()}')
     (module/'SHA256SUMS').write_text('\n'.join(checksum_lines)+'\n', encoding='utf-8', newline='\n')
-    output = ROOT/'dist'/f'thor-miuicamera-android16-17-0.1.8-EXPERIMENTAL-{stamp}.zip'
+    output = ROOT/'dist'/f"thor-miuicamera-MODULE-v{source['compatibility_enhancement']['module_version']}-{stamp}.zip"
     output.parent.mkdir(parents=True, exist_ok=True)
     temporary = output.with_suffix('.zip.tmp')
     with zipfile.ZipFile(temporary, 'w', compression=zipfile.ZIP_DEFLATED, compresslevel=6) as archive:
@@ -205,7 +205,7 @@ def build(args):
         if archive.testzip():
             raise ValueError('Module ZIP CRC failed')
     temporary.replace(output)
-    print(f'EXPERIMENTAL / NOT HARDWARE TESTED: {output}')
+    print(f'Local build (device validation pending): {output}')
 
 
 if __name__ == '__main__':

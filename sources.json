@@ -62,7 +62,7 @@
   "input_apk_version_code": 610006100,
   "output_apk_version_code": 610006107,
   "compatibility_enhancement": {
-    "module_version": "0.1.8-rc2",
+    "module_version": "1.0.0",
     "manager_policy": "capability-based, no brand/package allowlist",
     "apk_unchanged_from": "0.1.7",
     "new_helpers": [
