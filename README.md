@@ -12,21 +12,24 @@
 >
 > 总之，欢迎下载试用。如果遇到问题欢迎提交issue
 
-## v1.0.0 正式版下载
+## v1.0.1 正式版下载
+
+两版同步修复高倍率取景卡死。模块版新增 LineageOS 24.0（20261226）驱动适配，首次安装可在相机注册后复查挂载。[完整更新日志](CHANGELOG.md)
 
 | 使用场景 | 下载 | 安装方式 |
 | --- | --- | --- |
-| 在已有系统上安装相机 | [模块版 ZIP](https://github.com/GSQ2004/thor-miuicamera/releases/download/v1.0.0/thor-miuicamera-MODULE-v1.0.0.zip) | 在 root 管理器中安装并重启。KernelSU 需要先启用挂载元模块。 |
-| 将相机随 ROM 一起编译 | [ROM 内置版 ZIP](https://github.com/GSQ2004/thor-miuicamera/releases/download/v1.0.0/thor-miuicamera-ROM-INTEGRATION-v1.0.0.zip) | 解压到 ROM 源码树，按[集成说明](docs/ROM-INTEGRATION.md)接入产品配置并编译。内置后使用相机无需 root 或元模块。 |
+| 在已有系统上安装相机 | [模块版 ZIP](https://github.com/GSQ2004/thor-miuicamera/releases/download/v1.0.1/thor-miuicamera-MODULE-v1.0.1.zip) | 在 root 管理器中安装并重启。KernelSU 需要先启用挂载元模块。 |
+| 将相机随 ROM 一起编译 | [ROM 内置版 ZIP](https://github.com/GSQ2004/thor-miuicamera/releases/download/v1.0.1/thor-miuicamera-ROM-INTEGRATION-v1.0.1.zip) | 解压到 ROM 源码树，按[集成说明](docs/ROM-INTEGRATION.md)接入产品配置并编译。内置后使用相机无需 root 或元模块。 |
 
-两个 ZIP 各有独立的 SHA-256 校验文件。[v1.0.0 全部附件](https://github.com/GSQ2004/thor-miuicamera/releases/tag/v1.0.0)
+两个 ZIP 各有独立的 SHA-256 校验文件。[v1.0.1 全部附件](https://github.com/GSQ2004/thor-miuicamera/releases/tag/v1.0.1)
 
 ## 模块版兼容范围
 
 | 环境 | 验证情况 |
 | --- | --- |
+| Android 17 / API 37，LineageOS 24.0（20261226），Hybrid Mount 6.3.0 | 已实机复测 rc3 的高倍率取景卡死修复。v1.0.1 模块运行文件与 rc3 一致。 |
 | Android 17 / API 37，KernelSU + Hybrid Mount 6.2.6（OverlayFS） | v1.0.0 沿用已实测的 0.1.8-rc2 运行文件。从旧版升级并重启后，拍照、普通录像、超级防抖、防抖 PRO、保存、回放、声音及 20 倍以上辅助取景小窗均正常。 |
-| Android 16 / API 36，crDroid 12.10（20260530），KernelSU-Next + Magic Mount-RS | 已核对驱动配置，0.1.7 有安装、重启和实拍记录。v1.0.0 本轮未在此组合重测。 |
+| Android 16 / API 36，crDroid 12.10（20260530），KernelSU-Next + Magic Mount-RS | 已核对驱动配置，0.1.7 有安装、重启和实拍记录。v1.0.1 本轮未在此组合重测。 |
 
 安装器会核对相机驱动、HAL 和系统库的哈希。其他 ROM 可提交完整版本和兼容性报告。[兼容配置与哈希](sources.json) · [兼容性说明](docs/COMPATIBILITY.md) · [历史实测记录](docs/VALIDATION.md)
 

@@ -6,18 +6,22 @@ import android.media.Image;
 import android.media.ImageReader;
 import android.media.ImageWriter;
 import android.os.Handler;
+import android.os.HandlerThread;
+import java.util.concurrent.atomic.AtomicBoolean;
 import android.util.Log;
 import android.util.Size;
 import android.view.Surface;
 
 /** Transfers camera buffers to the original zoom-map SurfaceTexture without CPU conversion. */
-public final class ZoomMapBridge implements ImageReader.OnImageAvailableListener {
+public final class ZoomMapBridge implements ImageReader.OnImageAvailableListener, Runnable {
     private final ImageReader reader;
     private final ImageWriter writer;
-    private boolean closed;
+    private final HandlerThread worker = new HandlerThread("ThorZoomMap");
+    private final Handler transfer;
+    private final AtomicBoolean closed = new AtomicBoolean();
     private int frames;
 
-    public ZoomMapBridge(Surface textureSurface, Size size, Handler handler) {
+    public ZoomMapBridge(Surface textureSurface, Size size, Handler unusedHandler) {
         writer = ImageWriter.newInstance(textureSurface, 3, ImageFormat.PRIVATE);
         try {
             // Legacy GRALLOC_USAGE_RENDERSCRIPT prevents flexible-consumer size
@@ -30,7 +34,17 @@ public final class ZoomMapBridge implements ImageReader.OnImageAvailableListener
             writer.close();
             throw error;
         }
-        reader.setOnImageAvailableListener(this, handler);
+        try {
+            worker.start();
+            transfer = new Handler(worker.getLooper());
+            reader.setOnImageAvailableListener(this, transfer);
+        } catch (RuntimeException error) {
+            closed.set(true);
+            worker.quit();
+            reader.close();
+            writer.close();
+            throw error;
+        }
         Log.i("ThorZoomMap", "Bridge created: " + size);
     }
 
@@ -39,15 +53,16 @@ public final class ZoomMapBridge implements ImageReader.OnImageAvailableListener
     }
 
     @Override
-    public synchronized void onImageAvailable(ImageReader source) {
-        if (closed) return;
+    public void onImageAvailable(ImageReader source) {
+        if (closed.get()) return;
         Image image = null;
         try {
+            // Drain stale frames on the worker without relying on release callbacks.
             image = source.acquireLatestImage();
-            if (image == null) return;
+            if (image == null || closed.get()) return;
             writer.queueInputImage(image);
             image = null;
-            if (++frames == 1) Log.i("ThorZoomMap", "First buffer forwarded");
+            if (++frames == 1 || frames % 120 == 0) Log.i("ThorZoomMap", "Forwarded buffers: " + frames);
         } catch (RuntimeException error) {
             Log.e("ThorZoomMap", "Buffer transfer failed", error);
         } finally {
@@ -55,12 +70,23 @@ public final class ZoomMapBridge implements ImageReader.OnImageAvailableListener
         }
     }
 
-    public synchronized void close() {
-        if (closed) return;
-        closed = true;
-        reader.setOnImageAvailableListener(null, null);
-        reader.close();
-        writer.close();
+    public void close() {
+        // The renderer may release its Surface only after this method returns.
+        // Never wait on a worker blocked inside Surface.attachBuffer().
+        if (closed.compareAndSet(false, true)) transfer.postAtFrontOfQueue(this);
+    }
+
+    @Override
+    public void run() {
+        try {
+            reader.close();
+        } finally {
+            try {
+                writer.close();
+            } finally {
+                worker.quit();
+            }
+        }
         Log.i("ThorZoomMap", "Bridge closed after " + frames + " buffers");
     }
 }

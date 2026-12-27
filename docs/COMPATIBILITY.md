@@ -1,4 +1,4 @@
-# v1.0.0 模块兼容性
+# v1.0.1 模块兼容性
 
 目标是所有 KernelSU 系列管理器均可参与能力检测，而不是维护管理器名称、包名或版本白名单。
 **这不等于所有分支已经实测，也不等于所有组合都能零配置。** 相机硬件仍限于 `thor` 与已核对的 Android 16/17 驱动、HAL、系统库组合。
@@ -22,7 +22,7 @@
 | 仅有旧 prctl 接口，无法访问 ioctl | `E_KSU_TRANSPORT`，拒绝安装并提示提交 issue |
 | 没有启用的 metamodule 接口，或仅有未经验证的内置挂载实现 | `E_MOUNT_ENGINE`，不按管理器品牌判断 |
 | 管理器专属配置接口、当前相机/桌面隐藏挂载 | `E_APP_MOUNT`，日志包含 `E_PROFILE_ACCESS` 等具体原因；需要管理器内关闭这两项卸载模块，不能由模块越权修改 |
-| 全新安装尚无相机 UID、默认会隐藏新应用挂载 | `E_NEW_APP_POLICY`，拒绝假定未来 UID；请提交 issue 申请适配 |
+| 全新安装尚无相机 UID、默认会隐藏新应用挂载 | 确认默认策略后继续检查桌面，重启注册相机后再检查。解锁后按安装提示关闭相机的“卸载模块”。无法确认策略时仍报 `E_NEW_APP_POLICY` |
 | 相机或桌面已获 root | `E_APP_ROOT`，要求撤销该授权，不改动其他授权 |
 | 未知 UAPI / 配置结构 | 不按猜测写配置；只在有效策略已正确时接受，否则拒绝 |
 | 非主用户安装 | `E_USER`；多用户暂未完成适配 |
@@ -57,4 +57,6 @@ KernelSU 的安全边界和分支差异意味着，**目前不能承诺所有管
 - [KernelSU-Next 公开 CLI 配置接口](https://github.com/KernelSU-Next/KernelSU-Next/blob/dev/userspace/ksud/src/profile.rs)
 
 本地已完成安装拒绝路径、模拟内核接口/回滚、隔离的 Android SQLite 和 CLI 测试。
+v1.0.1 在 LineageOS 24.0（20261226）复测了高倍率取景。使用 SukiSU-Nova 3.0.1 时仍需手动配置相机和桌面的挂载。
+
 v1.0.0 沿用 0.1.8-rc2 的运行文件。Android 17、KernelSU、Hybrid Mount 6.2.6（OverlayFS）组合已完成升级、重启、拍照、录像、防抖及高倍取景测试。首次开机检查曾报 E_SHARED_UID，解锁后在模块中点击“操作”复查得到 READY。

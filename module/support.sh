@@ -129,7 +129,11 @@ thor_prepare_profiles() {
   if [ -n "$thor_camera_uid" ]; then
     thor_ensure_app com.android.camera "$thor_camera_uid" || return 4
   else
-    "$MODPATH/bin/ksu-mount-guard" default > "$thor_transaction/new-camera.log" 2>&1 || return 6
+    [ "$1" = install ] || return 6
+    if ! "$MODPATH/bin/ksu-mount-guard" default > "$thor_transaction/new-camera.log" 2>&1; then
+      grep -qx 'default_umount_modules=1' "$thor_transaction/new-camera.log" || return 6
+      ui_print '- 相机将在重启后注册。解锁后请在管理器中关闭相机的“卸载模块”，保持 Root 授权关闭，再点击模块操作复查。'
+    fi
   fi
   thor_ensure_app "$thor_launcher" "$(thor_uid "$thor_launcher")" || return 5
 }

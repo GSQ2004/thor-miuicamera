@@ -31,7 +31,7 @@ if "$MODPATH/bin/ksu-mount-guard" probe > "$MODPATH/ksu-probe.log" 2>&1; then
   thor_root_transport=ksu
   thor_detect_ksu_mount || thor_fail E_MOUNT_ENGINE '未检测到启用的 system 挂载接口。' '启用 Hybrid Mount 或其他兼容元模块并重启后重试；仍失败请提交 issue。'
   ui_print "- KernelSU mount engine: $thor_mount_engine"
-  thor_prepare_profiles
+  thor_prepare_profiles install
   thor_profile_result=$?
   if [ "$thor_profile_result" != 0 ]; then
     [ -z "$thor_transaction" ] || cat "$thor_transaction"/*.log 2>/dev/null

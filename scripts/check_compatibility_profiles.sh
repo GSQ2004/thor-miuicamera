@@ -29,3 +29,8 @@ reject 36 "$driver17" "$stock16" "$gui16"
 reject 36 "$driver16" "$stock17" "$gui16"
 reject 36 "$driver16" "$stock16" bad-libgui
 reject 37 unknown-driver "$stock17" ''
+
+accept android17-lineage24 37 0ea46c8cfbc71b5d7f2311dcd704a4fd38eefe87a7896da6eac1b7b0386068cb "$stock17" d1ad6fc7b4c933bea2a2e2c399697ba6e6071bea9989870d9d2f91be987fc72e
+accept android17-lineage24 37 0ea46c8cfbc71b5d7f2311dcd704a4fd38eefe87a7896da6eac1b7b0386068cb "$patched17" d1ad6fc7b4c933bea2a2e2c399697ba6e6071bea9989870d9d2f91be987fc72e
+reject 37 0ea46c8cfbc71b5d7f2311dcd704a4fd38eefe87a7896da6eac1b7b0386068cb "$stock17" bad-gui
+reject 37 0ea46c8cfbc71b5d7f2311dcd704a4fd38eefe87a7896da6eac1b7b0386068cb "$stock16" d1ad6fc7b4c933bea2a2e2c399697ba6e6071bea9989870d9d2f91be987fc72e

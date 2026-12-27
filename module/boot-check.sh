@@ -23,6 +23,10 @@ thor_boot_check_locked() {
     "$MODPATH/bin/ksu-mount-guard" probe > "$MODPATH/ksu-probe.log" 2>&1 || {
       thor_report E_KSU_TRANSPORT '重启后 KernelSU 接口不可用 / KernelSU transport unavailable after reboot.' '检查内核与管理器，提交 issue。' > "$THOR_STATE/runtime-report.txt"; return 1;
     }
+    if [ -z "$(thor_uid com.android.camera)" ]; then
+      thor_report E_REGISTRATION '相机尚未注册。' '解锁后点击模块操作重试，仍失败请检查启动日志和挂载报告。' > "$THOR_STATE/runtime-report.txt"
+      return 1
+    fi
     thor_prepare_profiles || {
       thor_rollback_profiles
       thor_report E_APP_MOUNT '重启后相机或桌面挂载设置受限 / App mount policy failed after boot.' '查看下方具体错误；请在管理器关闭相机和桌面的卸载模块并保持 root 关闭，无法配置请提交 issue。' > "$THOR_STATE/runtime-report.txt"; return 1;

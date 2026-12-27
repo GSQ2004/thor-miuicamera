@@ -22,7 +22,7 @@
   "target_lineage": "24.0",
   "target_android": 17,
   "target_sdk": 37,
-  "latest_build_checked": "lineage-24.0-20261107-nightly-thor-signed.zip",
+  "latest_build_checked": "lineage-24.0-20261226-nightly-thor-signed.zip",
   "local_stock_package": "thor_images_OS3.0.6.0.VLACNXM_15.0",
   "input_apk_sha256": "dfb0c5feb4944503c35afe79b791a73773756e706782ac82d24018e7ee80004a",
   "device_features_sha256": "aefa76ab2305aae2927eef75c26b69dfef7b0f812125c3118cddb99a1efc5c56",
@@ -51,6 +51,15 @@
       "input_hal_sha256": "26ad8ccef40638c48cd595f1bc3ed835d0b5e754d8d173ef8b374c566396ba07",
       "patched_hal_sha256": "240610b0bcb05d0d8d39d799fa1fc27dde8dbf1ede38fb87baa9f834ae5dbebc",
       "app_domain": "platform_app_36"
+    },
+    "android17-lineage24-20261226": {
+      "api": 37,
+      "rom": "24.0-20261226-NIGHTLY-thor",
+      "kernel_camera_sha256": "0ea46c8cfbc71b5d7f2311dcd704a4fd38eefe87a7896da6eac1b7b0386068cb",
+      "input_hal_sha256": "26ad8ccef40638c48cd595f1bc3ed835d0b5e754d8d173ef8b374c566396ba07",
+      "patched_hal_sha256": "240610b0bcb05d0d8d39d799fa1fc27dde8dbf1ede38fb87baa9f834ae5dbebc",
+      "app_domain": "platform_app_36",
+      "libgui_sha256": "d1ad6fc7b4c933bea2a2e2c399697ba6e6071bea9989870d9d2f91be987fc72e"
     }
   },
   "launcher_icon": {
@@ -60,15 +69,15 @@
     "approved_proposal": "white-camera-v4"
   },
   "input_apk_version_code": 610006100,
-  "output_apk_version_code": 610006107,
+  "output_apk_version_code": 610006109,
   "compatibility_enhancement": {
-    "module_version": "1.0.0",
+    "module_version": "1.0.1",
     "manager_policy": "capability-based, no brand/package allowlist",
-    "apk_unchanged_from": "0.1.7",
+    "apk_unchanged_from": "1.0.1-rc3",
     "new_helpers": [
       "native/ksu_mount_guard.c",
       "java/ThorCompatibility.java"
     ],
-    "device_validation": "thor Android 17, KernelSU, Hybrid Mount 6.2.6 OverlayFS; photo, video, stabilization and zoom finder verified"
+    "device_validation": "rc3 zoom freeze retest passed on thor LineageOS 24.0 20261226 with Hybrid Mount 6.3.0"
   }
 }

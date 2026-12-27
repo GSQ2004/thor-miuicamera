@@ -14,7 +14,11 @@ select_camera_profile() {
         return 1
       }
       ;;
-    37:6ce5312377c01802a1e271a2e9b499783dfb751e590618ed1609f2f422f55a2f)
+    37:0ea46c8cfbc71b5d7f2311dcd704a4fd38eefe87a7896da6eac1b7b0386068cb|37:6ce5312377c01802a1e271a2e9b499783dfb751e590618ed1609f2f422f55a2f)
+      if [ "$2" = "0ea46c8cfbc71b5d7f2311dcd704a4fd38eefe87a7896da6eac1b7b0386068cb" ] && [ "$4" != "d1ad6fc7b4c933bea2a2e2c399697ba6e6071bea9989870d9d2f91be987fc72e" ]; then
+        camera_profile_error='Unexpected libgui for LineageOS 24 20261226.'
+        return 1
+      fi
       camera_profile=android17-lineage24
       camera_app_domain=platform_app_36
       camera_hal_payload=system/vendor/lib64/hw/camera.qcom.so

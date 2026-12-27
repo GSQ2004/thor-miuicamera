@@ -26,7 +26,8 @@ def main():
             ('no-transport', {'TEST_PROFILE': 'known'}, 'E_KSU_TRANSPORT'),
             ('no-mount-engine', {'TEST_PROFILE': 'known', 'TEST_TRANSPORT': 'ok'}, 'E_MOUNT_ENGINE'),
             ('restricted-profile', {'TEST_PROFILE': 'known', 'TEST_TRANSPORT': 'ok', 'TEST_META': 'yes'}, 'E_APP_MOUNT'),
-            ('new-hidden-camera', {'TEST_PROFILE': 'known', 'TEST_TRANSPORT': 'ok', 'TEST_META': 'yes', 'TEST_NEW_CAMERA': 'yes'}, 'E_NEW_APP_POLICY'),
+            ('new-hidden-camera', {'TEST_PROFILE': 'known', 'TEST_TRANSPORT': 'ok', 'TEST_META': 'yes', 'TEST_NEW_CAMERA': 'yes', 'TEST_HIDDEN': 'yes'}, 'E_APP_MOUNT'),
+            ('new-unknown-policy', {'TEST_PROFILE': 'known', 'TEST_TRANSPORT': 'ok', 'TEST_META': 'yes', 'TEST_NEW_CAMERA': 'yes'}, 'E_NEW_APP_POLICY'),
             ('spoofed-sdk', {'TEST_PROFILE': 'known', 'TEST_API': '36', 'TEST_BUILD_API': '37'}, 'E_KSU_TRANSPORT'),
         ]:
             module = work/name
@@ -59,7 +60,7 @@ def main():
             (module/'bin/ksu-mount-guard').write_text('''#!/bin/sh
 case "$1" in
   probe) [ "$TEST_TRANSPORT" = ok ] || exit 1; echo uapi=6; exit 0;;
-  default) echo 'E_NEW_APP_POLICY: new camera inherits hidden mounts'; exit 1;;
+  default) [ "$TEST_HIDDEN" != yes ] || echo default_umount_modules=1; exit 1;;
   *) echo 'E_PROFILE_ACCESS: manager-only profile interface; mounts hidden'; exit 1;;
 esac
 ''', newline='\n')
@@ -104,6 +105,7 @@ exit 98
             assert (work/'state/install-report.txt').exists(), (name, result.stdout, result.stderr)
             report = (work/'state/install-report.txt').read_text(encoding='utf-8')
             assert 'result='+expected in report
+            if name == 'new-hidden-camera': assert '相机将在重启后注册' in result.stdout and 'stage 5' in result.stdout
             if name == 'restricted-profile': assert 'E_PROFILE_ACCESS' in report
             if name == 'spoofed-sdk': assert 'api_actual=37' in report and 'api_property=36' in report
             assert all(secret not in report.lower() for secret in ('serial=', 'fingerprint=', 'account=', 'token='))
